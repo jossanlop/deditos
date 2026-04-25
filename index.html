@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deditos DJ MVP</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="control-panel">
+        <div class="panel-header">
+          <p class="eyebrow">PoC gestual</p>
+          <h1>Deditos DJ</h1>
+          <p class="lead">
+            Cámara, puntas de dedos, polígono y mappings musicales con audio
+            interno para validar el instrumento.
+          </p>
+        </div>
+
+        <section class="actions-card">
+          <button id="start-camera-button" class="action-button action-primary">
+            Activar cámara
+          </button>
+          <button id="start-audio-button" class="action-button">
+            Activar audio
+          </button>
+          <label class="slider-field">
+            <span>Smoothing</span>
+            <input
+              id="smoothing-range"
+              type="range"
+              min="0.05"
+              max="0.95"
+              step="0.01"
+              value="0.42"
+            />
+          </label>
+          <label class="slider-field">
+            <span>Sensibilidad del movimiento</span>
+            <input
+              id="motion-range"
+              type="range"
+              min="0.4"
+              max="2.2"
+              step="0.05"
+              value="1.15"
+            />
+          </label>
+        </section>
+
+        <section class="status-grid">
+          <article class="status-tile">
+            <span class="status-label">Modelo</span>
+            <strong id="model-status">Cargando...</strong>
+          </article>
+          <article class="status-tile">
+            <span class="status-label">Cámara</span>
+            <strong id="camera-status">Inactiva</strong>
+          </article>
+          <article class="status-tile">
+            <span class="status-label">Audio</span>
+            <strong id="audio-status">Inactivo</strong>
+          </article>
+          <article class="status-tile">
+            <span class="status-label">Tracking</span>
+            <strong id="tracking-status">Sin mano</strong>
+          </article>
+        </section>
+
+        <section class="debug-card">
+          <div class="debug-card-header">
+            <h2>Debug</h2>
+            <p>Métricas geométricas y controles abstractos.</p>
+          </div>
+          <pre id="debug-output">Esperando inicialización...</pre>
+        </section>
+
+        <section class="mapping-card">
+          <h2>Mappings activos</h2>
+          <ul>
+            <li><code>area → filterCutoff</code></li>
+            <li><code>centroidX → drums/synth crossfade</code></li>
+            <li><code>spread → bassLevel</code></li>
+            <li><code>centroidY → fxWet</code></li>
+            <li><code>speed → stutterAmount</code></li>
+          </ul>
+        </section>
+      </aside>
+
+      <main class="stage-shell">
+        <section class="stage-frame">
+          <div class="stage-caption">
+            <p>Vista espejo con overlay de tips y polígono</p>
+          </div>
+          <div class="camera-stack">
+            <video
+              id="camera-feed"
+              class="camera-feed"
+              playsinline
+              muted
+              autoplay
+            ></video>
+            <canvas id="overlay-canvas" class="overlay-canvas"></canvas>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
